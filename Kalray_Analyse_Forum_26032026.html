@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalray (ALKAL) — Analyse Boursière 26/03/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04060f;
+    --surface: #080c18;
+    --surface2: #0d1226;
+    --border: #131a30;
+    --heading: #eef0ff;
+    --text: #b8bde0;
+    --sub: #6872a8;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56,189,248,0.10);
+    --green: #34d399;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --orange: #fb923c;
+    --blue: #38bdf8;
+    --purple: #c084fc;
+    --indigo: #818cf8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Exo 2', sans-serif; font-size: 15px; line-height: 1.65; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* HERO */
+  .hero { position: relative; padding: 52px 36px 40px; border-bottom: 1px solid var(--border); overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 80% 40%, rgba(56,189,248,0.07) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: var(--accent-dim); border: 1px solid rgba(56,189,248,0.3); border-radius: 20px; padding: 4px 14px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; color: var(--accent); text-transform: uppercase; margin-bottom: 18px; }
+  .hero-badge::before { content: '◆'; font-size: 9px; }
+  .hero h1 { font-size: 2.8rem; font-weight: 700; color: var(--heading); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 4px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-ct { font-size: 13px; color: var(--sub); margin-bottom: 18px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .hero-ct strong { color: var(--text); }
+  .hero-tagline { font-size: 1.05rem; color: var(--sub); font-style: italic; margin-bottom: 26px; max-width: 640px; }
+  .course-line { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--heading); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .course-line .dn { font-size: 1rem; padding: 3px 10px; border-radius: 8px; background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12.5px; color: var(--sub); }
+  .hero-meta strong { color: var(--text); font-weight: 600; }
+  .npc { font-size: 11px; color: #4a5080; font-style: italic; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+  /* SECTIONS */
+  section { margin-top: 40px; }
+  .section-title { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* ALERTS */
+  .alert { display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; border-radius: 10px; margin-bottom: 10px; border-left: 3px solid; font-size: 14px; }
+  .alert .icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .alert strong { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+  .ag { background: rgba(52,211,153,0.07); border-color: var(--green); color: #a7f3d0; }
+  .ag strong { color: var(--green); }
+  .aw { background: rgba(251,191,36,0.07); border-color: var(--yellow); color: #fde68a; }
+  .aw strong { color: var(--yellow); }
+  .ab { background: rgba(56,189,248,0.07); border-color: var(--blue); color: #bae6fd; }
+  .ab strong { color: var(--blue); }
+  .ar { background: rgba(248,113,113,0.07); border-color: var(--red); color: #fecaca; }
+  .ar strong { color: var(--red); }
+
+  /* KPI GRID */
+  .kg { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 14px 14px; }
+  .kl { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); margin-bottom: 6px; }
+  .kv { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--heading); line-height: 1; }
+  .kd { font-size: 11px; margin-top: 5px; }
+  .kd.up { color: var(--green); }
+  .kd.down { color: var(--red); }
+  .kd.neu { color: var(--sub); }
+  .kd.warn { color: var(--yellow); }
+  .ks { font-size: 11px; color: var(--sub); margin-top: 3px; }
+
+  /* CARD */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-top: 12px; }
+  .card h3 { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 14px; }
+  .card p { color: #6872a8; line-height: 1.7; font-size: 14px; }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: var(--surface2); color: var(--sub); font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid rgba(19,26,48,0.6); color: var(--text); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .dt { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .dt td { color: #6872a8; font-size: 13.5px; }
+
+  /* TIMELINE */
+  .tl { position: relative; padding-left: 28px; margin-top: 12px; }
+  .tl::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tli { position: relative; margin-bottom: 18px; }
+  .tli::before { content: ''; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--border); border: 2px solid var(--bg); }
+  .tli.done::before { background: var(--green); }
+  .tli.key::before { background: var(--accent); }
+  .tli.now::before { background: var(--yellow); box-shadow: 0 0 8px rgba(251,191,36,0.5); }
+  .tli.hot::before { background: var(--red); box-shadow: 0 0 8px rgba(248,113,113,0.5); }
+  .tli.next::before { background: var(--indigo); }
+  .tld { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
+  .tld.done { color: var(--green); }
+  .tld.key { color: var(--accent); }
+  .tld.now { color: var(--yellow); }
+  .tld.hot { color: var(--red); }
+  .tld.next { color: var(--indigo); }
+  .tldesc { font-size: 13.5px; color: #6872a8; line-height: 1.55; }
+  .tldesc strong { color: var(--text); }
+
+  /* FIBONACCI */
+  .fib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .fib-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .fib-block h4 { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); margin-bottom: 14px; }
+  .fib-block h4.lt { color: var(--red); }
+  .fib-block h4.ct { color: var(--green); }
+  .frow { display: grid; grid-template-columns: 90px 1fr 90px; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(19,26,48,0.5); }
+  .frow:last-child { border-bottom: none; }
+  .frow.cours { background: rgba(56,189,248,0.07); border-radius: 8px; padding: 9px 10px; margin: 2px -10px; border: 1px solid rgba(56,189,248,0.25); }
+  .flvl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6872a8; font-weight: 600; }
+  .frow.cours .flvl { color: var(--accent); font-weight: 700; }
+  .fbar-wrap { background: rgba(255,255,255,0.04); border-radius: 4px; height: 7px; }
+  .fbar { height: 7px; border-radius: 4px; background: rgba(129,140,248,0.2); }
+  .frow.cours .fbar { background: var(--accent); }
+  .fprice { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700; color: var(--text); text-align: right; }
+  .frow.cours .fprice { color: var(--accent); }
+  .fib-note { margin-top: 14px; font-size: 12.5px; color: var(--sub); padding: 12px 16px; background: rgba(56,189,248,0.05); border-radius: 8px; border-left: 3px solid rgba(56,189,248,0.35); }
+
+  /* CONSENSUS OBSOLÈTE */
+  .cons-obs { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-top: 12px; }
+  .cons-obs h3 { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 14px; }
+  .analyst-row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: rgba(248,113,113,0.05); border: 1px solid rgba(248,113,113,0.15); border-radius: 10px; margin-bottom: 10px; }
+  .analyst-name { font-weight: 700; color: var(--heading); font-size: 14px; flex: 1; }
+  .analyst-date { font-size: 11px; color: var(--sub); }
+  .analyst-target { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; font-weight: 700; color: var(--red); }
+  .analyst-rec { display: inline-block; padding: 2px 10px; border-radius: 20px; background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.25); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; flex-shrink: 0; }
+  .obs-box { background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.2); border-radius: 10px; padding: 16px 20px; margin-top: 14px; font-size: 13.5px; color: #fde68a; line-height: 1.65; }
+  .obs-box strong { color: var(--yellow); display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+
+  /* PERSPECTIVES */
+  .pg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+  .pc { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .pc h4 { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 4px; }
+  .pc h4.ct { color: var(--orange); }
+  .pc h4.mt { color: var(--accent); }
+  .pc h4.lt { color: var(--green); }
+  .pc .horizon { font-size: 10.5px; color: var(--sub); margin-bottom: 12px; }
+  .pc ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .pc ul li { font-size: 13px; color: #6872a8; padding-left: 14px; position: relative; }
+  .pc ul li::before { content: '›'; position: absolute; left: 0; font-weight: 700; color: var(--accent); }
+
+  /* VERDICT */
+  .verdict { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-top: 12px; position: relative; overflow: hidden; }
+  .verdict::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--indigo)); }
+  .verdict h3 { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 12px; }
+  .verdict p { font-size: 14px; color: #6872a8; line-height: 1.75; margin-bottom: 12px; }
+  .conclu { background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.2); border-radius: 10px; padding: 16px 20px; margin-top: 18px; font-size: 13.5px; color: #fde68a; line-height: 1.7; }
+  .conclu .clabel { color: var(--yellow); display: block; margin-bottom: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+  .conclu .cline { display: block; color: var(--heading); margin-bottom: 6px; font-size: 14px; }
+
+  /* SCORE */
+  .score-wrap { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+  .score-badge { width: 70px; height: 70px; border-radius: 50%; border: 3px solid var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(56,189,248,0.08); flex-shrink: 0; }
+  .score-badge .sn { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .score-badge .sl { font-size: 9px; color: var(--sub); text-transform: uppercase; letter-spacing: .06em; }
+  .score-desc { font-size: 13.5px; color: var(--sub); }
+  .score-desc strong { color: var(--heading); display: block; font-size: 1rem; margin-bottom: 3px; }
+
+  /* MISC */
+  .prog-bar-wrap { background: rgba(255,255,255,0.06); border-radius: 4px; height: 6px; width: 110px; display: inline-block; vertical-align: middle; }
+  .prog-bar { height: 6px; border-radius: 4px; }
+  .pb-green { background: var(--green); }
+  .pb-blue { background: var(--blue); }
+  .pb-yellow { background: var(--yellow); }
+  .pb-indigo { background: var(--indigo); }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .tag-green { background: rgba(52,211,153,0.12); color: var(--green); }
+  .tag-yellow { background: rgba(251,191,36,0.12); color: var(--yellow); }
+  .tag-blue { background: rgba(56,189,248,0.12); color: var(--blue); }
+  .tag-indigo { background: rgba(129,140,248,0.12); color: var(--indigo); }
+  .tag-red { background: rgba(248,113,113,0.12); color: var(--red); }
+
+  footer { background: var(--surface); border-top: 1px solid var(--border); margin-top: 50px; padding: 20px; font-size: 11.5px; color: #4a5080; line-height: 1.6; }
+  @media (max-width: 700px) {
+    .hero h1 { font-size: 2rem; }
+    .kg { grid-template-columns: repeat(2, 1fr); }
+    .pg { grid-template-columns: 1fr; }
+    .fib-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">Semi-conducteurs · DPU / xPU · IA Souveraine</div>
+    <h1>Kal<span>ray</span></h1>
+    <p class="hero-ct">Analyse CT / MT / LT — <strong>26/03/2026 14h40</strong></p>
+    <p class="hero-tagline">Fabless français — Leader européen des DPU (Data Processing Units) via l'architecture MPPA® manycore brevetée. Pivot stratégique réussi en 2025 vers les licences IP + services avec Openchip</p>
+    <div class="course-line">
+      <span>3,795 €</span>
+      <span class="dn">▼ −2,94 %</span>
+      <span style="font-size:.9rem;color:var(--sub);font-family:'Exo 2',sans-serif;font-weight:400">ALKAL · Euronext Growth Paris</span>
+    </div>
+    <div class="hero-meta">
+      <span>📅 <strong>26 mars 2026 — 14h40 CET</strong></span>
+      <span>🏙️ <strong>Grenoble, France</strong> — fondée 2008 (essaimage CEA)</span>
+      <span>🔬 <strong>ISIN</strong> FR0010722819</span>
+      <span>📊 <strong>RSI(14)</strong> 64,71 · <strong>MACD ZéroLag</strong> +1,025</span>
+      <span>💹 <strong>Investisseurs</strong> NXP, CEA, Safran, Bpifrance</span>
+    </div>
+    <p class="npc">⚠️ NPC — Analyse personnelle réalisée à titre informatif uniquement. Pas un conseil en investissement. DYOR avant toute décision. Cours différés de 15 min (ProRealTime).</p>
+  </header>
+
+  <!-- ALERTES -->
+  <section>
+    <div class="section-title">Alertes</div>
+
+    <div class="alert ag">
+      <span class="icon">🚀</span>
+      <div>
+        <strong>Pivot réussi : CA ×4 à périmètre comparable + EBITDA 2025 largement positif (13/01/2026)</strong>
+        CA 2025 : 16,45 M€ dont ~10 M€ issus du contrat Openchip (licences + services). À <strong>périmètre comparable sur l'activité semi-conducteur/DPU, le CA a été multiplié par 4</strong>. L'EBITDA 2025 est confirmé largement positif — premier exercice rentable depuis la création. Recentrage stratégique sur les DPU, accords de licences et co-développement avec retour sur investissement rapide.
+      </div>
+    </div>
+
+    <div class="alert ag">
+      <span class="icon">✅</span>
+      <div>
+        <strong>Fin de la dilution IRIS — 0 instrument dilutif résiduel (10/02/2026)</strong>
+        La ligne de financement (equity line) IRIS, mise en place en juillet 2024, est <strong>intégralement clôturée</strong>. 6 M€ levés au total. Les dernières ORA remboursées le 19/01/2026. La société a délibérément laissé 4 M€ disponibles non utilisés et n'entend pas mettre en place de nouveau dispositif similaire. Fin de la pression vendeuse structurelle.
+      </div>
+    </div>
+
+    <div class="alert aw">
+      <span class="icon">⚠️</span>
+      <div>
+        <strong>BSA Openchip — possibilité de prise de 51% du capital avant le 31/07/2026</strong>
+        Dans le cadre de l'accord de coopération industrielle, <strong>Openchip dispose d'une option pour demander l'émission d'actions lui permettant de détenir 51% du capital de Kalray</strong>, exerçable jusqu'au 31/07/2026. Si cette option est exercée, cela entraînerait une dilution massive des actionnaires actuels. Ce risque structurant est le point de surveillance principal à court terme.
+      </div>
+    </div>
+
+    <div class="alert aw">
+      <span class="icon">💧</span>
+      <div>
+        <strong>Trésorerie 2,9 M€ fin 2025 — horizon mi-2026 selon la société</strong>
+        La trésorerie disponible en fin d'exercice 2025 est de <strong>2,9 M€</strong>, jugée suffisante jusqu'à mi-2026 par la direction. Les résultats annuels complets du 23 avril fourniront la mise à jour. Un nouveau contrat Openchip ou une licence supplémentaire serait le prochain levier naturel d'allongement du runway.
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI GRID -->
+  <section>
+    <div class="section-title">KPIs Clés — Sources Vérifiées</div>
+    <div class="kg">
+      <div class="kpi">
+        <div class="kl">Cours</div>
+        <div class="kv">3,795 €</div>
+        <div class="kd down">▼ −2,94 % séance</div>
+        <div class="ks">PRT 14:12 CET, diff. 15min</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">RSI (14)</div>
+        <div class="kv">64,71</div>
+        <div class="kd warn">⚠️ Zone haute</div>
+        <div class="ks">Lu sur graphique PRT</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">MACD ZéroLag</div>
+        <div class="kv">+1,025</div>
+        <div class="kd up">▲ Fortement positif</div>
+        <div class="ks">Lu sur graphique PRT</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">52 semaines</div>
+        <div class="kv">+820%</div>
+        <div class="kd up">0,40 → 6,65 € (ATH)</div>
+        <div class="ks">Source : Investing.com</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">CA 2025</div>
+        <div class="kv">16,45 M€</div>
+        <div class="kd up">▲ ×4 périm. comp.</div>
+        <div class="ks">Communiqué 13/01/2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">EBITDA 2025</div>
+        <div class="kv">Positif ✓</div>
+        <div class="kd up">▲ Largement positif</div>
+        <div class="ks">Confirmé 13/01/2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Trésorerie</div>
+        <div class="kv">2,9 M€</div>
+        <div class="kd warn">Horizon mi-2026</div>
+        <div class="ks">Fin 2025, source officielle</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Dilution IRIS</div>
+        <div class="kv">Terminée ✓</div>
+        <div class="kd up">0 ORA résiduelle</div>
+        <div class="ks">Communiqué 10/02/2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">BSA Openchip</div>
+        <div class="kv">51% cap.</div>
+        <div class="kd down">⚠️ Option 31/07/2026</div>
+        <div class="ks">Accord mai 2025</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Fib CT 61,8%</div>
+        <div class="kv">2,649 €</div>
+        <div class="kd up">▲ Cours au-dessus</div>
+        <div class="ks">Lu sur graphique PRT</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">ATH récent</div>
+        <div class="kv">6,65 €</div>
+        <div class="kd neu">+75% au-dessus</div>
+        <div class="ks">Source Investing.com</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Prochaine pub.</div>
+        <div class="kv">23 Avril</div>
+        <div class="kd down">Dans 28 jours</div>
+        <div class="ks">Résultats annuels 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÉSENTATION -->
+  <section>
+    <div class="section-title">Présentation Société & Modèle Économique</div>
+    <div class="card">
+      <p>Kalray (Grenoble, 2008, essaimage CEA) est le seul acteur européen dans le monde des <strong style="color:var(--text)">DPU (Data Processing Units)</strong>, processeurs spécialisés pour le traitement massif de données. Son architecture propriétaire <strong style="color:var(--text)">MPPA® manycore brevetée</strong> permet un traitement parallèle massif de flux de données — sans goulet d'étranglement — idéal pour l'IA, les Gigafactories IA, le cloud, l'Edge, les télécoms, le spatial et la défense. Modèle "fabless" (conception sans usine). En 2025, Kalray a opéré un pivot réussi vers un modèle de licences IP + services co-développement, moins capital-intensive et plus rapidement rentable. Parmi ses actionnaires : NXP Semiconductors, CEA, Safran, Bpifrance.</p>
+    </div>
+
+    <div class="dt" style="margin-top:14px">
+      <table>
+        <thead>
+          <tr>
+            <th>Activité / Accord</th>
+            <th>Description</th>
+            <th>Valeur / Impact</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--heading)">DPU MPPA® — Licences IP</strong></td>
+            <td>Licences technologie DPU pour IA Gigafactories, data centers</td>
+            <td style="font-family:'JetBrains Mono',mono;color:var(--green)">Modèle scalable</td>
+            <td><span class="tag tag-blue">Cœur métier</span></td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--heading)">Accord Openchip (volets 1+2)</strong></td>
+            <td>Co-développement DPU pour IA Gigafactories. ~10 M€ licences/services en 2025</td>
+            <td style="font-family:'JetBrains Mono',mono;color:var(--green)">~10 M€ CA 2025</td>
+            <td><span class="tag tag-green">Actif</span></td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--heading)">BSA Openchip (prise de contrôle)</strong></td>
+            <td>Option 51% capital, exercable avant 31/07/2026 à prime de 20% sur cours</td>
+            <td style="color:var(--red);font-weight:700">⚠️ Dilution potentielle</td>
+            <td><span class="tag tag-red">Risque clé</span></td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--heading)">Projet PIEEC Orange</strong></td>
+            <td>Lauréat appel à projet "Ecosystème PIEEC Connectivité"</td>
+            <td style="font-family:'JetBrains Mono',mono;color:var(--sub)">TBD</td>
+            <td><span class="tag tag-indigo">Pipeline</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CHRONOLOGIE -->
+  <section>
+    <div class="section-title">Chronologie des Événements Clés</div>
+    <div class="tl">
+
+      <div class="tli done">
+        <div class="tld done">✓ Mai 2025 — Accord stratégique volet 1 avec Openchip : +36% en séance</div>
+        <div class="tldesc">Signature d'un accord cadre de coopération industrielle avec Openchip & Software Technologies (Espagne) pour développer des DPU dédiés aux enjeux IA. BSA émis permettant à Openchip de prendre 51% du capital. Catalyseur de la reprise du titre.</div>
+      </div>
+
+      <div class="tli done">
+        <div class="tld done">✓ Juil. 2025 — Accord volet 2 : transfert d'équipes + CA S1 7,89 M€ (+44% séance)</div>
+        <div class="tldesc">Deuxième volet de la coopération : transfert de collaborateurs vers Openchip et CA semestriel de 7,89 M€. Le titre +44% en séance. L'horizon de trésorerie est allongé au-delà du T1 2026.</div>
+      </div>
+
+      <div class="tli done">
+        <div class="tld done">✓ 13 Jan. 2026 — CA 2025 : 16,45 M€, ×4 périmètre comparable, EBITDA largement positif</div>
+        <div class="tldesc">Publication du CA annuel 2025 et confirmation de la guidance. CA de <strong>16,45 M€</strong> intégrant ~10 M€ de licences/services Openchip. EBITDA largement positif sur l'exercice. Trésorerie 2,9 M€ fin 2025, suffisante jusqu'à mi-2026.</div>
+      </div>
+
+      <div class="tli done">
+        <div class="tld done">✓ 10 Fév. 2026 — Fin définitive ligne IRIS : 0 dilution résiduelle</div>
+        <div class="tldesc">Clôture de la ligne de financement equity line avec IRIS. <strong>Plus aucun instrument dilutif lié à ce contrat.</strong> 6 M€ levés sur 10 M€ disponibles. La société ne souhaite pas mettre en place de nouveau dispositif similaire. Signal de confiance dans la trajectoire financière.</div>
+      </div>
+
+      <div class="tli done">
+        <div class="tld done">✓ Fév. 2026 — Résiliation contrat de liquidité Gilbert Dupont → Portzamparc</div>
+        <div class="tldesc">Changement de teneur de marché. Portzamparc (BNP Paribas) reprend le contrat de liquidité, améliorant la fluidité des échanges sur le titre.</div>
+      </div>
+
+      <div class="tli done">
+        <div class="tld done">✓ 19 Mars 2026 — PDG au Deeptech Summit Paris</div>
+        <div class="tldesc">Éric Baissus présente la vision stratégique de Kalray pour l'Europe et les semi-conducteurs souverains. Visibilité croissante dans l'écosystème IA/tech français.</div>
+      </div>
+
+      <div class="tli now">
+        <div class="tld now">▶ AUJOURD'HUI — 26 mars 2026, 14h40 — 3,795 € (−2,94 %)</div>
+        <div class="tldesc">Légère baisse de consolidation. RSI 64,71 en zone haute — pas encore en surachat mais à surveiller. MACD +1,025 fortement positif. Cours entre 61,8% CT (2,649 €) et 100% CT (6,14 €). ATH récent à 6,65 €.</div>
+      </div>
+
+      <div class="tli hot">
+        <div class="tld hot">🚨 31 Juil. 2026 — Deadline BSA Openchip (option 51%)</div>
+        <div class="tldesc">Date limite d'exercice de l'option Openchip pour demander l'émission d'actions lui permettant de détenir <strong>51% du capital de Kalray</strong>. Si exercée → dilution massive. Si non exercée → signal négatif sur le partenariat. <strong>Risque ou opportunité : la décision d'Openchip déterminera la trajectoire.</strong></div>
+      </div>
+
+      <div class="tli hot">
+        <div class="tld hot">📅 23 Avr. 2026 — Résultats annuels 2025 complets (dans 28 jours)</div>
+        <div class="tldesc">Première publication financière complète incluant : EBITDA chiffré, perte nette, trésorerie actualisée, guidance 2026. Catalyseur fondamental majeur.</div>
+      </div>
+
+      <div class="tli next">
+        <div class="tld next">→ 2026 — Duplication du modèle Openchip avec d'autres acteurs</div>
+        <div class="tldesc">Kalray annonce des "discussions en cours avec d'autres acteurs pour dupliquer et élargir ce nouveau modèle" de licences/co-développement. Nouveaux contrats = catalyseurs de revalorisation et allongement du runway.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FIBONACCI -->
+  <section>
+    <div class="section-title">Analyse Technique — Deux Fibonacci tracés sur ProRealTime</div>
+    <div class="fib-grid">
+
+      <!-- FIB LT DESCENDANT -->
+      <div class="fib-block">
+        <h4 class="lt">📉 Fibonacci LT Descendant (historique)</h4>
+        <p style="font-size:12px;color:var(--sub);margin-bottom:14px">Depuis l'ATH 19,134 € → plancher 0,409 € — échelle logarithmique. Mesure la profondeur de la correction depuis le sommet.</p>
+        <div>
+          <div class="frow">
+            <div class="flvl" style="color:var(--red)">0% — ATH</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:100%;background:rgba(248,113,113,0.3)"></div></div>
+            <div class="fprice" style="color:var(--red)">19,134 €</div>
+          </div>
+          <div class="frow">
+            <div class="flvl">23,6%</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:76.4%"></div></div>
+            <div class="fprice">7,721 €</div>
+          </div>
+          <div class="frow cours">
+            <div class="flvl">entre 38,2% et 50%</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:56%"></div></div>
+            <div class="fprice">3,795 € ←</div>
+          </div>
+          <div class="frow">
+            <div class="flvl">38,2%</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:61.8%"></div></div>
+            <div class="fprice">4,404 €</div>
+          </div>
+          <div class="frow">
+            <div class="flvl">50%</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:50%"></div></div>
+            <div class="fprice">2,797 €</div>
+          </div>
+          <div class="frow">
+            <div class="flvl">61,8%</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:38.2%"></div></div>
+            <div class="fprice">1,777 €</div>
+          </div>
+          <div class="frow">
+            <div class="flvl">100% — Plancher</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:2%"></div></div>
+            <div class="fprice">0,409 €</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIB CT HAUSSIER -->
+      <div class="fib-block">
+        <h4 class="ct">📈 Fibonacci CT Haussier (rebond 2025-2026)</h4>
+        <p style="font-size:12px;color:var(--sub);margin-bottom:14px">Depuis le plancher récent 0,68 € → sommet 6,14 € — avec extension 161,8% à 23,92 €</p>
+        <div>
+          <div class="frow">
+            <div class="flvl" style="color:var(--purple)">161,8% — Ext.</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:100%;background:rgba(192,132,252,0.25)"></div></div>
+            <div class="fprice" style="color:var(--purple)">23,92 €</div>
+          </div>
+          <div class="frow">
+            <div class="flvl" style="color:var(--red)">100% — Récent</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:61.8%;background:rgba(248,113,113,0.3)"></div></div>
+            <div class="fprice" style="color:var(--red)">6,14 €</div>
+          </div>
+          <div class="frow cours">
+            <div class="flvl">↑ Cours actuel</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:50%"></div></div>
+            <div class="fprice">3,795 € ←</div>
+          </div>
+          <div class="frow">
+            <div class="flvl">61,8% — Golden</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:38.2%;background:var(--yellow)"></div></div>
+            <div class="fprice" style="color:var(--yellow)">2,649 €</div>
+          </div>
+          <div class="frow">
+            <div class="flvl">50%</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:30.8%"></div></div>
+            <div class="fprice">2,043 €</div>
+          </div>
+          <div class="frow">
+            <div class="flvl">38,2%</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:23.6%"></div></div>
+            <div class="fprice">1,576 €</div>
+          </div>
+          <div class="frow">
+            <div class="flvl">0% — Base</div>
+            <div class="fbar-wrap"><div class="fbar" style="width:2%"></div></div>
+            <div class="fprice">0,680 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fib-note">
+      <strong style="color:var(--accent)">Lecture croisée des deux Fibonacci :</strong> Dans la structure LT (descendante), le cours à 3,795 € se situe <strong>entre le 38,2% (4,404 €) et le 50% (2,797 €)</strong> de la correction depuis l'ATH historique — zone médiane. Dans la structure CT (haussière), le cours est <strong>entre le 61,8% Golden Ratio (2,649 €) et le 100% récent (6,14 €)</strong> — au-dessus du Golden Ratio CT = haussier CT. Résistance CT immédiate : <strong>6,14 €</strong> (100% Fib CT = ATH récent). Support CT : <strong>2,649 €</strong> (Golden Ratio CT). L'extension 161,8% CT à <strong>23,92 €</strong> correspond très précisément au Fibonacci LT descendant de 161,8% (tracé sur le graphique PRT, niveau visible en haut).
+    </div>
+  </section>
+
+  <!-- CONSENSUS ANALYSTES -->
+  <section>
+    <div class="section-title">Couverture Analystes — Consensus Obsolète à Interpréter avec Précaution</div>
+    <div class="cons-obs">
+      <h3>Analystes documentés (Zonebourse/Investing.com au 24/03/2026)</h3>
+
+      <div class="analyst-row">
+        <div>
+          <div class="analyst-name">Consensus 2-3 analystes (Gilbert Dupont, Marex, Oddo BHF, Portzamparc)</div>
+          <div class="analyst-date">Objectifs établis avant le rebond — cours de référence ~0,40-2 €</div>
+        </div>
+        <div class="analyst-target">1,10 €</div>
+        <div class="analyst-rec">Alléger</div>
+      </div>
+
+      <div class="obs-box">
+        <strong>⚠️ Ces objectifs ne reflètent pas la situation actuelle</strong>
+        Le consensus à 1,10 € (fourchette 0,70 € – 1,50 € selon Investing.com) a été établi lorsque le titre évoluait dans des zones très inférieures aux cours actuels (3,795 €). Le <strong>cours a déjà dépassé le consensus de +245 %</strong>. Ces objectifs ne tiennent pas compte du pivot stratégique vers les licences IP, de l'EBITDA 2025 positif, ni de la fin de la ligne IRIS. Il est probable que les analystes mettent à jour leurs objectifs après la publication des résultats annuels 2025 du <strong>23 avril 2026</strong>. En attendant, le consensus actuel est à lire comme un ancrage historique, pas comme une cible réaliste.
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSPECTIVES -->
+  <section>
+    <div class="section-title">Perspectives Court / Moyen / Long Terme</div>
+    <div class="pg">
+      <div class="pc">
+        <h4 class="ct">Court Terme</h4>
+        <div class="horizon">Horizon 1–4 semaines</div>
+        <ul>
+          <li>RSI 64,71 — zone haute, légère prudence</li>
+          <li>MACD +1,025 — momentum haussier solide</li>
+          <li>Résistance : 6,14 € (100% Fib CT = ATH récent)</li>
+          <li>Support : 2,649 € (Golden Ratio CT Fib)</li>
+          <li>Résultats annuels 23 avril dans 28 jours</li>
+          <li>Consolidation normale après +820% en 1 an</li>
+        </ul>
+      </div>
+      <div class="pc">
+        <h4 class="mt">Moyen Terme</h4>
+        <div class="horizon">Horizon 1–4 mois</div>
+        <ul>
+          <li>23 avril : EBITDA chiffré + guidance 2026</li>
+          <li>BSA Openchip 31/07 : pivot décisif du dossier</li>
+          <li>Nouveaux contrats licences = catalyseur runway</li>
+          <li>Révision probable du consensus analystes</li>
+          <li>⚠️ Tréso 2,9 M€ : nouveau contrat nécessaire avant mi-2026</li>
+          <li>Deeptech Summit, Salon IA… visibilité croissante</li>
+        </ul>
+      </div>
+      <div class="pc">
+        <h4 class="lt">Long Terme</h4>
+        <div class="horizon">Horizon 6 mois – 2 ans</div>
+        <ul>
+          <li>Seul acteur européen DPU — marché en explosion</li>
+          <li>IA souveraine : positioning stratégique défense/spatial</li>
+          <li>Duplication modèle Openchip avec nouveaux partenaires</li>
+          <li>Extension 161,8% Fib = 23,92 € (scénario bull long terme)</li>
+          <li>⚠️ Si Openchip prend 51% → dilution massive mais partenariat renforcé</li>
+          <li>⚠️ Si Openchip n'exerce pas → question sur solidité accord</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERDICT -->
+  <section>
+    <div class="section-title">Mon Avis Personnel</div>
+    <div class="verdict">
+
+      <div class="score-wrap">
+        <div class="score-badge">
+          <div class="sn">7</div>
+          <div class="sl">/10</div>
+        </div>
+        <div class="score-desc">
+          <strong>Pivot stratégique crédible, momentum technique fort, mais deux risques majeurs non résolus</strong>
+          Le dossier a fondamentalement changé en 2025. Mais la trésorerie reste courte et le BSA Openchip crée une incertitude capitalistique difficile à ignorer.
+        </div>
+      </div>
+
+      <h3>Arguments pour :</h3>
+      <p>Kalray a accompli quelque chose de rare : pivoter avec succès son modèle économique tout en préservant sa technologie différenciante. L'EBITDA 2025 positif — une première — valide que le modèle licences/co-développement fonctionne. La fin de la ligne IRIS élimine une pression vendeuse qui pesait sur le titre depuis des années. Être le seul acteur européen sur le marché des DPU dans un contexte de priorité à la souveraineté numérique (IA Gigafactories, spatial, défense) est un avantage compétitif réel que des acteurs comme Safran et Bpifrance ont reconnu en entrant au capital. Le MACD fortement positif et le cours au-dessus du Golden Ratio CT confirment la dynamique haussière. L'extension Fibonacci à 23,92 € n'est pas fantasmagorique si de nouveaux contrats s'accumulent.</p>
+
+      <h3 style="margin-top:14px">Arguments contre :</h3>
+      <p>La trésorerie de 2,9 M€ reste courte — la société a besoin d'un nouveau contrat substantiel avant mi-2026 pour éviter une levée de fonds. Le BSA Openchip représente un risque dilutif massif non résolu : si Openchip exerce son droit à 51%, les actionnaires actuels sont fortement dilués. Paradoxalement, si Openchip n'exerce pas, on peut s'interroger sur la solidité du partenariat. Le consensus analystes à 1,10 € est obsolète mais illustre que les professionnels de la valorisation n'ont pas encore intégré le pivot — les nouveaux objectifs post-résultats 2025 pourraient décevoir si l'EBITDA chiffré est inférieur aux attentes. Le RSI à 64,71 indique que le titre est en zone haute — une consolidation supplémentaire est possible avant une nouvelle jambe haussière. Enfin, ~10 M€ du CA 2025 sont issus d'un seul client (Openchip) — concentration des revenus à surveiller.</p>
+
+      <div class="conclu">
+        <span class="clabel">⚡ Niveaux Techniques & Catalyseurs à Surveiller</span>
+        <span class="cline">SUPPORTS CT : 2,649 € (Golden Ratio Fib CT) · 2,043 € (50% Fib CT) · 2,797 € (50% Fib LT)</span>
+        <span class="cline">RÉSISTANCES : 4,404 € (38,2% Fib LT) · 6,14 € (100% Fib CT = ATH récent 6,65 €) · 23,92 € (extension 161,8%)</span>
+        <span style="color:#fde68a">
+          📅 <strong style="color:var(--yellow)">RDV FONDAMENTAL 23 avril 2026</strong> — Résultats annuels 2025 complets : EBITDA chiffré, guidance 2026, trésorerie actualisée.<br>
+          ⚡ <strong style="color:var(--red)">DEADLINE CRITIQUE 31 juillet 2026</strong> — BSA Openchip : exercice ou non de l'option 51%. Déterminera le futur capitalistique de Kalray.<br>
+          ✅ Catalyseur positif : annonce d'un nouveau contrat de licences/co-développement = allongement runway + revalorisation.<br>
+          🔴 Stop de vigilance : retour sous 2,649 € (Golden Ratio CT) = affaiblissement de la structure haussière CT.
+        </span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:980px;margin:0 auto;padding:0 20px">
+    <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
+    Graphique ProRealTime 1S ALKAL (26/03/2026 14:12, différé 15min) · Page Boursorama ALKAL (26/03/2026) · CA 2025 16,45 M€ + EBITDA positif + tréso 2,9 M€ (actusnews.com, 13/01/2026) · Fin ligne IRIS 0 ORA (actusnews.com, 10/02/2026) · Résiliation Gilbert Dupont → Portzamparc (actusnews.com, 27/02/2026) · Accord Openchip volet 1 + BSA 51% (actusnews.com, 22/05/2025) · Accord Openchip volet 2 + CA S1 7,89 M€ (actusnews.com, 10/07/2025) · Résultats annuels 2025 annoncés 23/04/2026 (finanzwire.fr, 10/02/2026) · Consensus 2 analystes "Alléger" obj. 1,10 € (Zonebourse, 24/02/2026) · Liste analystes : Gilbert Dupont, Marex, Oddo BHF, Portzamparc (Boursorama/FactSet) · Range 52S 0,40-6,65 € (Investing.com, 24/03/2026)
+    <br><br>
+    <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">26 mars 2026 à 14h40</strong> · NPC — Pas un conseil en investissement · DYOR · Performances passées ne préjugent pas des performances futures.</span>
+  </div>
+</footer>
+
+</body>
+</html>
